@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        WITH_LIBREOFFICE: "true"
+    image: udfgen:latest
+    env_file: .env
+    environment:
+      # Port yalnızca sunucunun kendisine (127.0.0.1) açıldığı için konteynere ulaşan her istek
+      # sunucudaki ters vekilden gelir; bu yüzden X-Forwarded-For başlığına güvenmek güvenlidir.
+      FORWARDED_ALLOW_IPS: "*"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - udfgen-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1g
+    pids_limit: 256
+    restart: unless-stopped
+
+volumes:
+  udfgen-data:

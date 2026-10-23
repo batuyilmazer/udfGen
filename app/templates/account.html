@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Hesabım · {{ site_name }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Hesabım</h1>
+  {% if message %}<div class="notice ok">{{ message }}</div>{% endif %}
+  {% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+  <dl class="facts">
+    <dt>Kullanıcı adı</dt><dd>{{ user.username }}</dd>
+    <dt>İzin türü</dt><dd>{{ tier.label if tier else user.tier }}</dd>
+    <dt>Dönüştürme limiti</dt><dd>{{ format_limits(limits) }}{% if limits and quota.remaining is not none %} (şu an kalan: {{ quota.remaining }}){% endif %}</dd>
+    <dt>Son 24 saat</dt><dd>{{ today }} dönüştürme</dd>
+    <dt>Toplam</dt><dd>{{ total }} dönüştürme</dd>
+  </dl>
+
+  <h2>Parola değiştir</h2>
+  <form method="post" action="/hesap/parola" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Mevcut parola
+      <input name="mevcut" type="password" autocomplete="current-password" required>
+    </label>
+    <label>Yeni parola
+      <input name="parola" type="password" autocomplete="new-password" required minlength="10">
+    </label>
+    <label>Yeni parola (tekrar)
+      <input name="parola2" type="password" autocomplete="new-password" required minlength="10">
+    </label>
+    <button class="btn" type="submit">Parolayı değiştir</button>
+  </form>
+</section>
+{% endblock %}

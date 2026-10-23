@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Hesap oluştur · {{ site_name }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Hesap oluştur</h1>
+  <p class="muted">Hesap oluşturmak için size verilen tek kullanımlık davet kodu gereklidir.</p>
+  {% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+  <form method="post" action="/kayit" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Davet kodu
+      <input name="davet_kodu" required value="{{ code or '' }}" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false" class="mono">
+    </label>
+    <label>Kullanıcı adı
+      <input name="kullanici" autocomplete="username" required minlength="3" maxlength="32" value="{{ username or '' }}" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}">
+      <small>3-32 karakter; harf, rakam, nokta, tire, alt çizgi.</small>
+    </label>
+    <label>Parola
+      <input name="parola" type="password" autocomplete="new-password" required minlength="10">
+      <small>En az 10 karakter.</small>
+    </label>
+    <label>Parola (tekrar)
+      <input name="parola2" type="password" autocomplete="new-password" required minlength="10">
+    </label>
+    <button class="btn" type="submit">Hesap oluştur</button>
+  </form>
+  <p class="muted">Zaten hesabınız var mı? <a href="/giris">Giriş yapın.</a></p>
+</section>
+{% endblock %}

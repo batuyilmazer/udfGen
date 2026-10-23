@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Word belgelerini UYAP formatına (.udf) çevirin</h1>
+  <p class="lead">Yazı tipi, punto, kalın/italik/altı çizili, hizalama, girintiler, satır aralıkları, sekmeler, listeler, tablolar, resimler, üst/alt bilgi ve sayfa yapısı korunur.</p>
+</section>
+
+{% if request.query_params.get('hosgeldin') %}
+<div class="notice ok">Hesabınız oluşturuldu. İyi çalışmalar!</div>
+{% endif %}
+
+<section class="card">
+  <label class="drop" id="drop" for="file-input" tabindex="0">
+    <input id="file-input" type="file" accept="{{ accept }}" multiple hidden>
+    <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3v6h-4V8H7l5-5zm-8 14h16v4H4v-4z"/></svg>
+    <span class="drop-title">Dosyaları buraya bırakın ya da <u>seçmek için tıklayın</u></span>
+    <span class="drop-sub">.docx ve .doc · dosya başına en fazla {{ max_mb }} MB · birden fazla dosya seçebilirsiniz</span>
+  </label>
+  <ul class="files" id="files" aria-live="polite"></ul>
+  <div class="quota" id="quota">
+    {% if limits %}
+      Limitiniz: {{ format_limits(limits) }} dönüştürme.
+      {% if quota.remaining is not none %}Şu an kalan: <strong id="remaining">{{ quota.remaining }}</strong>.{% endif %}
+      {% if not user %}<a href="/kayit">Davet kodunuz varsa hesap açın</a>, limit hesabınızın türüne göre kalkar.{% endif %}
+    {% else %}
+      Hesabınızda dönüştürme limiti yok.
+    {% endif %}
+  </div>
+</section>
+
+<section class="info">
+  <h2>Bilinmesi gerekenler</h2>
+  <ul>
+    <li>UYAP editörü hücre birleştirmeyi desteklemediğinden birleştirilmiş tablo hücreleri, sütun düzeni farklı ardışık tablolarla aynı görünüme getirilir.</li>
+    <li>Kayan (metinden bağımsız) resimler ve metin kutuları bulundukları paragrafa satır içi olarak yerleştirilir.</li>
+    <li>Sayfa numaraları UYAP'ın kendi sayfa numaralandırmasıyla alt bilgiye eklenir. Dipnotlar belgenin sonuna taşınır.</li>
+    <li>Çıktıyı göndermeden önce UYAP Doküman Editörü'nde açıp kontrol etmenizi öneririz.</li>
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/app.js" defer></script>{% endblock %}

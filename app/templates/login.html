@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Giriş · {{ site_name }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Giriş yap</h1>
+  {% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+  <form method="post" action="/giris" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <input type="hidden" name="sonra" value="{{ next }}">
+    <label>Kullanıcı adı
+      <input name="kullanici" autocomplete="username" required value="{{ username or '' }}" autofocus>
+    </label>
+    <label>Parola
+      <input name="parola" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn" type="submit">Giriş yap</button>
+  </form>
+  <p class="muted">Hesabınız yok mu? <a href="/kayit">Davet koduyla hesap oluşturun.</a></p>
+</section>
+{% endblock %}

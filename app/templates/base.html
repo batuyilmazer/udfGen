@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>
+        <span>{{ site_name }}</span>
+      </a>
+      <nav class="nav">
+        {% if user %}
+          <a href="/hesap" class="nav-user">{{ user.username }}{% if tier %} <span class="badge">{{ tier.label }}</span>{% endif %}</a>
+          <form method="post" action="/cikis" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
+            <button class="link" type="submit">Çıkış</button>
+          </form>
+        {% else %}
+          <a href="/giris">Giriş</a>
+          <a href="/kayit" class="btn btn-small">Hesap oluştur</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer">
+    Yüklenen belgeler yalnızca dönüştürme süresince bellekte tutulur, sunucuda saklanmaz.
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+data-dev/
+.env
+*.udf
+ornekler/
+.claude/
+.DS_Store
