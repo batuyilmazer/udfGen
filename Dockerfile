@@ -1,4 +1,4 @@
-FROM python:3.12-slim-bookworm
+FROM python:3.13-slim-bookworm
 
 # .doc/.rtf desteği için LibreOffice (yalnızca Writer, arayüzsüz). Gerekmiyorsa:
 #   docker compose build --build-arg WITH_LIBREOFFICE=false
